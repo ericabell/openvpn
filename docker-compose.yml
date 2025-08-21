@@ -1,0 +1,27 @@
+services:
+  openvpn:
+    image: kylemanna/openvpn
+    container_name: openvpn
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "1194:1194/udp"
+    volumes:
+      - ovpn-data:/etc/openvpn
+      - ovpn-logs:/var/log/openvpn
+      - ./up.sh:/etc/openvpn/up.sh:ro  # Mount our custom script to get logstack network access
+    networks:
+      - openvpn
+      - logstack
+
+networks:
+  openvpn:
+    external: true
+  logstack:
+    external: true
+volumes:
+  ovpn-data:
+    external: true
+  ovpn-logs:
+    external: true
